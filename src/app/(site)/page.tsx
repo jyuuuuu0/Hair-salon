@@ -7,7 +7,8 @@ import { api } from "@/lib/api";
 import type { Designer, Service, ServiceCategory, Settings } from "@/lib/types";
 import { WEEKDAYS, duration, won } from "@/lib/format";
 import { CATEGORY_PHOTO, DESIGNER_PHOTO, PHOTOS } from "@/lib/photos";
-import { EASE, ImageReveal, LineReveal, Parallax, Photo, Reveal } from "@/components/motion";
+import { EASE, LineReveal, Parallax, Photo, Reveal } from "@/components/motion";
+import Hero from "@/components/Hero";
 
 const CATEGORIES: { key: ServiceCategory; en: string }[] = [
   { key: "커트", en: "Cut" },
@@ -43,100 +44,6 @@ export default function HomePage() {
 }
 
 /* ------------------------------------------------------------------ */
-
-function Hero({ settings }: { settings: Settings | null }) {
-  return (
-    <section className="relative mx-auto max-w-6xl px-5 pt-8 pb-20 md:px-8 md:pt-16 md:pb-28">
-      <div className="grid items-end gap-12 md:grid-cols-[1.05fr_1fr] md:gap-16">
-        <div className="relative z-10 min-w-0">
-          <AnimatePresence>
-            {settings?.noticeVisible && settings.notice && (
-              <motion.p
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, ease: EASE }}
-                className="mb-8 inline-flex max-w-full items-center gap-2 rounded-full border border-line bg-cream px-3.5 py-1.5 text-xs text-ink/80"
-              >
-                <span className="relative flex size-1.5 shrink-0">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60" />
-                  <span className="relative inline-flex size-1.5 rounded-full bg-accent" />
-                </span>
-                <span className="truncate">{settings.notice}</span>
-              </motion.p>
-            )}
-          </AnimatePresence>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.2 }}
-            className="mb-6 text-[11px] font-medium tracking-[0.32em] text-mute"
-          >
-            SEONGSU, SEOUL — EST. 2019
-          </motion.p>
-
-          <LineReveal
-            delay={0.25}
-            className="font-serif text-[64px] leading-[0.92] font-normal tracking-[-0.02em] md:text-[104px]"
-            lines={[
-              "Hair, in its",
-              <>
-                own <em className="text-accent">grain.</em>
-              </>,
-            ]}
-          />
-
-          <Reveal delay={0.6} y={16}>
-            <p className="mt-8 max-w-sm text-[15px] leading-[1.8] text-ink/70">
-              머리카락에도 결이 있으니까. 모질과 얼굴형을 먼저 읽고, 손질하지 않아도 자연스럽게 떨어지는 머리를 만듭니다.
-            </p>
-            <div className="mt-10 flex flex-wrap items-center gap-3">
-              <Link
-                href="/booking"
-                className="group inline-flex h-14 items-center gap-3 rounded-full bg-ink pr-2 pl-7 text-[15px] font-medium text-paper"
-              >
-                지금 예약하기
-                <span className="flex size-10 items-center justify-center rounded-full bg-paper text-ink transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:rotate-[-45deg]">
-                  →
-                </span>
-              </Link>
-              <Link href="/booking/check" className="px-4 text-sm text-ink/70 underline-offset-4 hover:text-ink hover:underline">
-                예약 확인
-              </Link>
-            </div>
-          </Reveal>
-        </div>
-
-        <div className="relative">
-          <ImageReveal delay={0.15} className="aspect-[4/5] rounded-[28px] md:rounded-[36px]">
-            <Photo id={PHOTOS.heroStylist} alt="살롱에서 스타일링 중인 디자이너" priority sizes="(min-width:768px) 50vw, 100vw" />
-          </ImageReveal>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30, rotate: -4 }}
-            animate={{ opacity: 1, y: 0, rotate: -4 }}
-            transition={{ duration: 1.1, delay: 0.9, ease: EASE }}
-            className="absolute -bottom-8 -left-4 w-[42%] md:-left-14"
-          >
-            <div className="relative aspect-square overflow-hidden rounded-2xl border-[6px] border-paper shadow-[0_30px_60px_-20px_rgba(27,25,22,.35)]">
-              <Photo id={PHOTOS.scissors} alt="커트 디테일" sizes="240px" />
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 1.2, ease: EASE }}
-            className="absolute top-5 right-5 rounded-2xl bg-paper/85 px-4 py-3 backdrop-blur-md"
-          >
-            <p className="font-serif text-3xl leading-none">4.9</p>
-            <p className="mt-1 text-[10px] tracking-wide text-mute">방문 리뷰 1,240+</p>
-          </motion.div>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 
