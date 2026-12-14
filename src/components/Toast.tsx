@@ -30,7 +30,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           <div
             key={t.id}
             className={`animate-fade-up rounded-full px-5 py-3 text-sm font-medium shadow-lg ${
-              t.tone === "error" ? "bg-accent text-white" : "bg-ink text-white"
+              t.tone === "error" ? "bg-accent text-paper" : "bg-ink text-paper"
             }`}
           >
             {t.message}

@@ -2,26 +2,37 @@
 
 @theme {
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --color-ink: #0a0a0a;
-  --color-paper: #ffffff;
-  --color-mist: #f4f4f3;
-  --color-line: #e6e6e4;
-  --color-mute: #8a8a86;
-  --color-accent: #c0532f;
-  --color-accent-soft: #fbeee8;
+  --font-serif: "Cormorant Garamond", "Times New Roman", serif;
+
+  /* warm neutral palette */
+  --color-ink: #1b1916;
+  --color-paper: #faf7f2;
+  --color-mist: #f1ebe2;
+  --color-line: #e3dbcf;
+  --color-mute: #8d857a;
+  --color-accent: #8a6a4f;
+  --color-accent-soft: #f1e7dc;
+  --color-sand: #d9cbb8;
+  --color-cream: #f6f1ea;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html,
 body {
   background: var(--color-paper);
   color: var(--color-ink);
-  font-feature-settings: "tnum" 1;
   -webkit-tap-highlight-color: transparent;
+  letter-spacing: -0.01em;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
 
 ::selection {
-  background: var(--color-accent);
-  color: white;
+  background: var(--color-ink);
+  color: var(--color-paper);
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -34,7 +45,7 @@ body {
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -42,5 +53,33 @@ body {
   }
 }
 .animate-fade-up {
-  animation: fade-up 0.35s ease-out both;
+  animation: fade-up 0.5s var(--ease-out-expo) both;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 38s linear infinite;
+}
+
+/* subtle film grain for warmth */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

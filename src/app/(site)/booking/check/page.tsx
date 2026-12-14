@@ -63,7 +63,7 @@ function CheckInner() {
 
   return (
     <div className="mx-auto max-w-xl px-5 pt-10 pb-20">
-      <h1 className="text-[26px] font-black">예약 확인</h1>
+      <h1 className="text-[26px] font-semibold">예약 확인</h1>
       <p className="mt-1.5 text-sm text-mute">예약할 때 입력한 연락처로 조회할 수 있어요.</p>
 
       <form
@@ -94,7 +94,7 @@ function CheckInner() {
             <div className="rounded-2xl bg-mist px-5 py-12 text-center">
               <p className="font-semibold">조회된 예약이 없어요</p>
               <p className="mt-1 text-sm text-mute">번호를 다시 확인하거나 새로 예약해 주세요.</p>
-              <Link href="/booking" className="mt-5 inline-flex h-10 items-center rounded-xl bg-ink px-5 text-sm font-semibold text-white">
+              <Link href="/booking" className="mt-5 inline-flex h-10 items-center rounded-2xl bg-ink px-5 text-sm font-semibold text-paper">
                 예약하러 가기
               </Link>
             </div>
@@ -157,10 +157,10 @@ function Card({
         <StatusBadge status={r.status} />
         <span className="font-mono text-xs text-mute">{r.id}</span>
       </div>
-      <p className="text-lg font-black">
+      <p className="text-lg font-semibold">
         {prettyDate(r.date)} {r.time}
       </p>
-      <p className="mt-1 text-sm text-neutral-600">
+      <p className="mt-1 text-sm text-ink/60">
         {s?.name ?? "삭제된 시술"} · {d ? `${d.name} ${d.role}` : "-"}
       </p>
       <div className="mt-3 flex items-center justify-between border-t border-line pt-3">

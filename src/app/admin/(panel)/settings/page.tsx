@@ -69,7 +69,7 @@ export default function AdminSettingsPage() {
       <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-xs font-semibold tracking-[0.2em] text-mute">SETTINGS</p>
-          <h1 className="mt-1 text-2xl font-black md:text-3xl">공지 · 휴무일</h1>
+          <h1 className="mt-1 text-2xl font-semibold md:text-3xl">공지 · 휴무일</h1>
         </div>
         <div className="flex gap-2">
           {dirty && (
@@ -94,14 +94,14 @@ export default function AdminSettingsPage() {
           onChange={(e) => set({ notice: e.target.value })}
           maxLength={80}
           rows={2}
-          className="w-full resize-none rounded-xl border border-line px-4 py-3 text-sm outline-none focus:border-ink"
+          className="w-full resize-none rounded-2xl border border-line px-4 py-3 text-sm outline-none focus:border-ink"
           placeholder="예) 12월 24일은 오후 4시까지만 영업해요."
         />
         <p className="mt-1 text-right text-xs text-mute">{form.notice.length} / 80</p>
         <p className="mb-2 text-xs font-semibold text-mute">미리보기</p>
         <div
-          className={`rounded-xl px-4 py-2.5 text-center text-[13px] font-medium transition ${
-            form.noticeVisible && form.notice ? "bg-accent text-white" : "bg-mist text-neutral-400"
+          className={`rounded-2xl px-4 py-2.5 text-center text-[13px] font-medium transition ${
+            form.noticeVisible && form.notice ? "bg-accent text-paper" : "bg-mist text-mute"
           }`}
         >
           {form.noticeVisible ? form.notice || "공지 내용을 입력해 주세요" : "배너가 숨겨져 있어요"}
@@ -123,8 +123,8 @@ export default function AdminSettingsPage() {
               <button
                 key={w}
                 onClick={() => toggleWeekday(w)}
-                className={`h-12 rounded-xl border text-sm font-semibold transition ${
-                  on ? "border-accent bg-accent text-white" : "border-line hover:border-ink"
+                className={`h-12 rounded-2xl border text-sm font-semibold transition ${
+                  on ? "border-accent bg-accent text-paper" : "border-line hover:border-ink"
                 }`}
               >
                 {WEEKDAYS[w]}
@@ -143,7 +143,7 @@ export default function AdminSettingsPage() {
             min={today()}
             value={newHoliday}
             onChange={(e) => setNewHoliday(e.target.value)}
-            className="h-11 flex-1 rounded-xl border border-line px-3 text-sm outline-none focus:border-ink"
+            className="h-11 flex-1 rounded-2xl border border-line px-3 text-sm outline-none focus:border-ink"
           />
           <Button variant="outline" className="h-11" disabled={!newHoliday} onClick={addHoliday}>
             추가
@@ -174,7 +174,7 @@ export default function AdminSettingsPage() {
 
 function Card({ title, desc, children }: { title: string; desc: string; children: React.ReactNode }) {
   return (
-    <section className="mb-4 rounded-2xl bg-white p-6">
+    <section className="mb-4 rounded-2xl bg-paper p-6">
       <h2 className="font-bold">{title}</h2>
       <p className="mt-1 mb-5 text-xs text-mute">{desc}</p>
       {children}
@@ -190,7 +190,7 @@ function Toggle({ checked, onChange }: { checked: boolean; onChange: (v: boolean
       onClick={() => onChange(!checked)}
       className={`relative h-6 w-11 rounded-full transition ${checked ? "bg-ink" : "bg-line"}`}
     >
-      <span className={`absolute top-0.5 size-5 rounded-full bg-white shadow transition-all ${checked ? "left-[22px]" : "left-0.5"}`} />
+      <span className={`absolute top-0.5 size-5 rounded-full bg-paper shadow transition-all ${checked ? "left-[22px]" : "left-0.5"}`} />
     </button>
   );
 }
@@ -201,7 +201,7 @@ function TimeSelect({ value, onChange }: { value: string; onChange: (v: string) 
     return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
   });
   return (
-    <select value={value} onChange={(e) => onChange(e.target.value)} className="h-10 rounded-lg border border-line bg-white px-3 font-semibold">
+    <select value={value} onChange={(e) => onChange(e.target.value)} className="h-10 rounded-lg border border-line bg-paper px-3 font-semibold">
       {options.map((o) => (
         <option key={o}>{o}</option>
       ))}

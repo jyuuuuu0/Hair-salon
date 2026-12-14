@@ -98,25 +98,25 @@ export default function AdminReservationsPage() {
       <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-xs font-semibold tracking-[0.2em] text-mute">RESERVATIONS</p>
-          <h1 className="mt-1 text-2xl font-black md:text-3xl">예약 관리</h1>
+          <h1 className="mt-1 text-2xl font-semibold md:text-3xl">예약 관리</h1>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" className="h-9 bg-white" loading={refreshing} onClick={refresh}>
+          <Button variant="outline" size="sm" className="h-9 bg-paper" loading={refreshing} onClick={refresh}>
             새로고침
           </Button>
           <input
             type="date"
             value={date ?? ""}
             onChange={(e) => e.target.value && setDate(e.target.value)}
-            className="h-9 rounded-xl border border-line bg-white px-3 text-sm"
+            className="h-9 rounded-2xl border border-line bg-paper px-3 text-sm"
           />
         </div>
       </header>
 
       {/* Week strip */}
-      <div className="mb-6 rounded-2xl bg-white p-2">
+      <div className="mb-6 rounded-2xl bg-paper p-2">
         <div className="flex items-center gap-1">
-          <button onClick={() => setDate(addDays(weekStart, -7))} className="h-16 w-9 shrink-0 rounded-xl text-mute hover:bg-mist">
+          <button onClick={() => setDate(addDays(weekStart, -7))} className="h-16 w-9 shrink-0 rounded-2xl text-mute hover:bg-mist">
             ‹
           </button>
           <div className="grid flex-1 grid-cols-7 gap-1">
@@ -127,23 +127,23 @@ export default function AdminReservationsPage() {
                 <button
                   key={d}
                   onClick={() => setDate(d)}
-                  className={`flex h-16 flex-col items-center justify-center rounded-xl transition ${
-                    active ? "bg-ink text-white" : "hover:bg-mist"
+                  className={`flex h-16 flex-col items-center justify-center rounded-2xl transition ${
+                    active ? "bg-ink text-paper" : "hover:bg-mist"
                   }`}
                 >
-                  <span className={`text-[11px] ${active ? "text-neutral-400" : "text-mute"}`}>
+                  <span className={`text-[11px] ${active ? "text-mute" : "text-mute"}`}>
                     {WEEKDAYS[weekdayOf(d)]}
                     {d === today() && " · 오늘"}
                   </span>
                   <span className="text-lg font-bold">{parseDate(d).getDate()}</span>
-                  <span className={`text-[10px] font-semibold ${active ? "text-accent" : closed ? "text-neutral-300" : "text-accent"}`}>
+                  <span className={`text-[10px] font-semibold ${active ? "text-accent" : closed ? "text-sand" : "text-accent"}`}>
                     {closed ? "휴무" : countByDate[d] ? `${countByDate[d]}건` : " "}
                   </span>
                 </button>
               );
             })}
           </div>
-          <button onClick={() => setDate(addDays(weekStart, 7))} className="h-16 w-9 shrink-0 rounded-xl text-mute hover:bg-mist">
+          <button onClick={() => setDate(addDays(weekStart, 7))} className="h-16 w-9 shrink-0 rounded-2xl text-mute hover:bg-mist">
             ›
           </button>
         </div>
@@ -158,14 +158,14 @@ export default function AdminReservationsPage() {
       </div>
 
       {/* Table */}
-      <div className="overflow-hidden rounded-2xl bg-white">
+      <div className="overflow-hidden rounded-2xl bg-paper">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
           <h2 className="font-bold">{date ? prettyDate(date) : "—"}</h2>
           <div className="flex flex-wrap items-center gap-2">
             <select
               value={designerId}
               onChange={(e) => setDesignerId(e.target.value)}
-              className="h-8 rounded-lg border border-line bg-white px-2 text-xs font-semibold"
+              className="h-8 rounded-lg border border-line bg-paper px-2 text-xs font-semibold"
             >
               <option value="all">전체 디자이너</option>
               {designers.map((d) => (
@@ -187,7 +187,7 @@ export default function AdminReservationsPage() {
                   key={k}
                   onClick={() => setFilter(k)}
                   className={`h-7 rounded-md px-3 text-xs font-semibold transition ${
-                    filter === k ? "bg-white shadow-sm" : "text-mute hover:text-ink"
+                    filter === k ? "bg-paper shadow-sm" : "text-mute hover:text-ink"
                   }`}
                 >
                   {l} {n}
@@ -226,7 +226,7 @@ export default function AdminReservationsPage() {
                   const s = services[r.serviceId];
                   const d = designers.find((x) => x.id === r.designerId);
                   return (
-                    <tr key={r.id} className={`border-b border-line last:border-0 ${r.status === "cancelled" ? "text-neutral-400" : ""}`}>
+                    <tr key={r.id} className={`border-b border-line last:border-0 ${r.status === "cancelled" ? "text-mute" : ""}`}>
                       <td className="px-5 py-4 align-top">
                         <p className="font-bold">{r.time}</p>
                         <p className="text-xs text-mute">~ {fromMin(toMin(r.time) + r.durationMin)}</p>
@@ -240,7 +240,7 @@ export default function AdminReservationsPage() {
                         <p className="text-xs text-mute">{s ? won(s.price) : ""}</p>
                       </td>
                       <td className="px-3 py-4 align-top">{d?.name}</td>
-                      <td className="max-w-[180px] px-3 py-4 align-top text-xs text-neutral-600">{r.memo || <span className="text-neutral-300">—</span>}</td>
+                      <td className="max-w-[180px] px-3 py-4 align-top text-xs text-ink/60">{r.memo || <span className="text-sand">—</span>}</td>
                       <td className="px-3 py-4 align-top">
                         <StatusBadge status={r.status} />
                       </td>
@@ -282,9 +282,9 @@ export default function AdminReservationsPage() {
 
 function Stat({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
   return (
-    <div className="rounded-2xl bg-white p-5">
+    <div className="rounded-2xl bg-paper p-5">
       <p className="text-xs font-semibold text-mute">{label}</p>
-      <p className={`mt-2 text-2xl font-black ${accent ? "text-accent" : ""}`}>{value}</p>
+      <p className={`mt-2 text-2xl font-semibold ${accent ? "text-accent" : ""}`}>{value}</p>
     </div>
   );
 }

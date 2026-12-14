@@ -17,6 +17,9 @@ import {
 } from "@/lib/format";
 import { Button, Field, Skeleton, Spinner, inputCls } from "@/components/ui";
 import { useToast } from "@/components/Toast";
+import { AnimatePresence, motion } from "motion/react";
+import { EASE, Photo } from "@/components/motion";
+import { DESIGNER_PHOTO, PHOTOS } from "@/lib/photos";
 
 const STEPS = ["시술", "디자이너", "날짜·시간", "정보 입력"] as const;
 const CATEGORIES: ServiceCategory[] = ["커트", "펌", "컬러", "케어"];
@@ -24,7 +27,14 @@ const DAYS_AHEAD = 21;
 
 export default function BookingPage() {
   const toast = useToast();
-  const [step, setStep] = useState(0);
+  const [step, setStepRaw] = useState(0);
+  const [dir, setDir] = useState(1);
+  const setStep = (v: number | ((s: number) => number)) =>
+    setStepRaw((prev) => {
+      const next = typeof v === "function" ? v(prev) : v;
+      setDir(next >= prev ? 1 : -1);
+      return next;
+    });
 
   const [services, setServices] = useState<Service[] | null>(null);
   const [designers, setDesigners] = useState<Designer[] | null>(null);
@@ -95,6 +105,14 @@ export default function BookingPage() {
 
   return (
     <div className="mx-auto max-w-xl px-5 pt-6 pb-36">
+      <div className="relative mb-8 h-28 overflow-hidden rounded-3xl">
+        <Photo id={PHOTOS.brush} alt="" sizes="600px" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/70 to-ink/10" />
+        <div className="absolute inset-0 flex flex-col justify-center px-6 text-paper">
+          <p className="font-serif text-3xl italic">Reservation</p>
+          <p className="mt-1 text-xs text-paper/75">결 헤어 온라인 예약</p>
+        </div>
+      </div>
       {/* Progress */}
       <div className="mb-8">
         <div className="mb-3 flex items-center justify-between">
@@ -112,13 +130,26 @@ export default function BookingPage() {
           {STEPS.map((s, i) => (
             <div key={s} className="flex-1">
               <div className={`h-1 rounded-full transition-colors ${i <= step ? "bg-ink" : "bg-line"}`} />
-              <p className={`mt-2 text-[11px] font-semibold ${i === step ? "text-ink" : "text-neutral-400"}`}>{s}</p>
+              <p className={`mt-2 text-[11px] font-semibold ${i === step ? "text-ink" : "text-mute"}`}>{s}</p>
             </div>
           ))}
         </div>
       </div>
 
-      <div key={step} className="animate-fade-up">
+      <AnimatePresence mode="wait" custom={dir}>
+      <motion.div
+        key={step}
+        custom={dir}
+        variants={{
+          enter: (d: number) => ({ opacity: 0, x: d * 40 }),
+          center: { opacity: 1, x: 0 },
+          exit: (d: number) => ({ opacity: 0, x: d * -40 }),
+        }}
+        initial="enter"
+        animate="center"
+        exit="exit"
+        transition={{ duration: 0.45, ease: EASE }}
+      >
         {step === 0 && (
           <StepService
             services={services}
@@ -159,10 +190,11 @@ export default function BookingPage() {
             summary={{ service: service!, designer: designer!, date: date!, time: time! }}
           />
         )}
-      </div>
+      </motion.div>
+      </AnimatePresence>
 
       {/* Bottom CTA */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 backdrop-blur">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 backdrop-blur">
         <div className="mx-auto flex max-w-xl items-center gap-3 px-5 py-3 pb-[max(12px,env(safe-area-inset-bottom))]">
           {service && (
             <div className="min-w-0 flex-1">
@@ -203,7 +235,7 @@ function StepService({
             key={c}
             onClick={() => setCat(c)}
             className={`h-9 rounded-full px-4 text-sm font-semibold transition ${
-              cat === c ? "bg-ink text-white" : "bg-mist text-neutral-600 hover:bg-line"
+              cat === c ? "bg-ink text-paper" : "bg-mist text-ink/60 hover:bg-line"
             }`}
           >
             {c}
@@ -251,12 +283,8 @@ function StepDesigner({
           ? designers.map((d) => (
               <SelectCard key={d.id} active={selected?.id === d.id} onClick={() => onSelect(d)}>
                 <div className="flex items-center gap-4">
-                  <div
-                    className={`flex size-14 shrink-0 items-center justify-center rounded-full text-xl font-black ${
-                      selected?.id === d.id ? "bg-white text-ink" : "bg-ink text-white"
-                    }`}
-                  >
-                    {d.name[0]}
+                  <div className="relative size-16 shrink-0 overflow-hidden rounded-full bg-mist">
+                    <Photo id={DESIGNER_PHOTO[d.id]} alt={d.name} sizes="64px" />
                   </div>
                   <div className="min-w-0">
                     <p className="font-bold">
@@ -339,15 +367,15 @@ function StepDateTime({
               onClick={() => onDate(d)}
               className={`flex h-[74px] w-14 shrink-0 flex-col items-center justify-center rounded-2xl border text-sm transition ${
                 active
-                  ? "border-ink bg-ink text-white"
+                  ? "border-ink bg-ink text-paper"
                   : off
-                    ? "border-transparent bg-mist text-neutral-300"
+                    ? "border-transparent bg-mist text-sand"
                     : "border-line hover:border-ink"
               }`}
             >
               <span
                 className={`text-[11px] font-medium ${
-                  active ? "text-neutral-300" : off ? "" : wd === 0 ? "text-accent" : "text-mute"
+                  active ? "text-sand" : off ? "" : wd === 0 ? "text-accent" : "text-mute"
                 }`}
               >
                 {d === today() ? "오늘" : WEEKDAYS[wd]}
@@ -395,12 +423,12 @@ function StepDateTime({
                             key={s.time}
                             disabled={!s.available}
                             onClick={() => onTime(s.time)}
-                            className={`relative h-11 rounded-xl border text-sm font-semibold transition ${
+                            className={`relative h-11 rounded-2xl border text-sm font-semibold transition ${
                               time === s.time
-                                ? "border-ink bg-ink text-white"
+                                ? "border-ink bg-ink text-paper"
                                 : s.available
                                   ? "border-line hover:border-ink"
-                                  : "border-transparent bg-mist text-neutral-300"
+                                  : "border-transparent bg-mist text-sand"
                             }`}
                           >
                             <span className={s.reason === "booked" ? "line-through" : ""}>{s.time}</span>
@@ -476,7 +504,7 @@ function StepInfo(props: {
             maxLength={200}
           />
         </Field>
-        <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-line p-4">
+        <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-line p-4">
           <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 size-4 accent-ink" />
           <span className="text-sm">
             <b>[필수]</b> 예약을 위한 개인정보 수집 · 이용에 동의합니다.
@@ -492,9 +520,18 @@ function StepInfo(props: {
 /* ---------------- Complete ---------------- */
 function Complete({ reservation: r, service, designer }: { reservation: Reservation; service: Service; designer: Designer }) {
   return (
-    <div className="animate-fade-up mx-auto max-w-xl px-5 pt-14 pb-20">
-      <div className="mb-6 flex size-14 items-center justify-center rounded-full bg-ink text-2xl text-white">✓</div>
-      <h1 className="text-2xl font-black leading-snug">
+    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE }} className="mx-auto max-w-xl px-5 pt-14 pb-20">
+      <motion.div
+        initial={{ scale: 0 }}
+        animate={{ scale: 1 }}
+        transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.1 }}
+        className="mb-6 flex size-16 items-center justify-center rounded-full bg-ink text-paper"
+      >
+        <svg viewBox="0 0 24 24" className="size-7" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+          <motion.path d="M5 12.5l4.5 4.5L19 7.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6, delay: 0.35, ease: "easeOut" }} />
+        </svg>
+      </motion.div>
+      <h1 className="text-2xl font-semibold leading-snug">
         예약 요청이
         <br />
         접수되었어요
@@ -506,8 +543,8 @@ function Complete({ reservation: r, service, designer }: { reservation: Reservat
       </p>
 
       <div className="mt-8 overflow-hidden rounded-2xl border border-line">
-        <div className="flex items-center justify-between bg-ink px-5 py-3 text-white">
-          <span className="text-xs text-neutral-400">예약 번호</span>
+        <div className="flex items-center justify-between bg-ink px-5 py-3 text-paper">
+          <span className="text-xs text-mute">예약 번호</span>
           <span className="font-mono font-bold tracking-wider">{r.id}</span>
         </div>
         <div className="p-5 text-sm">
@@ -520,14 +557,14 @@ function Complete({ reservation: r, service, designer }: { reservation: Reservat
       </div>
 
       <div className="mt-6 grid grid-cols-2 gap-2">
-        <Link href={`/booking/check?phone=${encodeURIComponent(r.phone)}`} className="flex h-12 items-center justify-center rounded-xl border border-ink text-sm font-semibold">
+        <Link href={`/booking/check?phone=${encodeURIComponent(r.phone)}`} className="flex h-12 items-center justify-center rounded-full border border-ink text-sm font-medium">
           예약 확인하기
         </Link>
-        <Link href="/" className="flex h-12 items-center justify-center rounded-xl bg-ink text-sm font-semibold text-white">
+        <Link href="/" className="flex h-12 items-center justify-center rounded-full bg-ink text-sm font-medium text-paper">
           홈으로
         </Link>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -535,7 +572,7 @@ function Complete({ reservation: r, service, designer }: { reservation: Reservat
 function StepTitle({ title, sub }: { title: string; sub?: string }) {
   return (
     <div className="mb-6">
-      <h1 className="text-[22px] font-black">{title}</h1>
+      <h1 className="text-[22px] font-semibold">{title}</h1>
       {sub && <p className="mt-1.5 text-sm text-mute">{sub}</p>}
     </div>
   );
@@ -546,7 +583,7 @@ function SelectCard({ active, onClick, children }: { active: boolean; onClick: (
     <button
       onClick={onClick}
       className={`block w-full rounded-2xl border p-5 text-left transition ${
-        active ? "border-ink bg-ink text-white" : "border-line hover:border-neutral-400"
+        active ? "border-ink bg-ink text-paper" : "border-line hover:border-sand"
       }`}
     >
       {children}
@@ -558,7 +595,7 @@ function Row({ k, v, strong }: { k: string; v: string; strong?: boolean }) {
   return (
     <div className="flex justify-between gap-4 py-1.5">
       <span className="shrink-0 text-mute">{k}</span>
-      <span className={`text-right ${strong ? "font-black" : "font-semibold"}`}>{v}</span>
+      <span className={`text-right ${strong ? "font-semibold" : "font-semibold"}`}>{v}</span>
     </div>
   );
 }

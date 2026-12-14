@@ -32,5 +32,15 @@ npm run dev   # http://localhost:3000
 데이터는 브라우저 localStorage에 저장되고, 관리자 사이드바의 **데모 초기화**로 처음 상태로 돌릴 수 있어요.
 실제 백엔드(Supabase 등)를 붙일 때는 이 파일의 함수 내부만 바꾸면 됩니다.
 
+## 디자인
+- 웜 뉴트럴 팔레트 (아이보리 `#FAF7F2` · 에스프레소 `#1B1916` · 브론즈 포인트 `#8A6A4F`)
+- 영문 세리프(Cormorant Garamond) + 한글 Pretendard 조합
+- 애니메이션 (Motion): 히어로 텍스트 라인 리빌, 이미지 커튼 리빌, 패럴랙스, 무한 마키, 시술 탭 전환, 예약 단계 슬라이드, 완료 체크 드로잉
+- `prefers-reduced-motion` 설정 시 애니메이션 최소화
+
+## 사진
+모든 사진은 [Unsplash License](https://unsplash.com/license) (상업적 이용 무료) 사진이며 Unsplash CDN에서 불러옵니다.
+Photographers: Alexander Mass, Barney Goodman, Benyamin Bohlouli, Farhad Ibrahimzade, Jessie Dee Dabrowski, Jenna Oslin, Lindsay Cash, Baylee Gramling, Josh Marty, Adam Winger, delfina pan — 목록은 `src/lib/photos.ts`
+
 ## 기술
-Next.js 15 (App Router) · TypeScript · Tailwind CSS v4 · Pretendard
+Next.js 15 (App Router) · TypeScript · Tailwind CSS v4 · Motion · Pretendard · Cormorant Garamond

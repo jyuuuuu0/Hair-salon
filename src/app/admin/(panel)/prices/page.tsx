@@ -64,7 +64,7 @@ export default function AdminPricesPage() {
     <div className="mx-auto max-w-4xl pb-24">
       <header className="mb-6">
         <p className="text-xs font-semibold tracking-[0.2em] text-mute">PRICE</p>
-        <h1 className="mt-1 text-2xl font-black md:text-3xl">가격표 수정</h1>
+        <h1 className="mt-1 text-2xl font-semibold md:text-3xl">가격표 수정</h1>
         <p className="mt-2 text-sm text-mute">시술 이름, 가격, 소요 시간을 바꾸고 저장하면 예약 화면에 바로 반영돼요.</p>
       </header>
 
@@ -79,7 +79,7 @@ export default function AdminPricesPage() {
           {CATEGORIES.map((cat) => {
             const list = rows.filter((r) => r.category === cat);
             return (
-              <section key={cat} className="overflow-hidden rounded-2xl bg-white">
+              <section key={cat} className="overflow-hidden rounded-2xl bg-paper">
                 <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
                   <h2 className="font-bold">
                     {cat} <span className="text-sm font-medium text-mute">{list.length}</span>
@@ -107,7 +107,7 @@ export default function AdminPricesPage() {
                         value={r.name}
                         onChange={(e) => update(r.id, { name: e.target.value })}
                         placeholder="시술 이름"
-                        className={`col-span-2 h-10 rounded-lg border bg-white px-3 text-sm font-semibold outline-none focus:border-ink md:col-span-1 ${
+                        className={`col-span-2 h-10 rounded-lg border bg-paper px-3 text-sm font-semibold outline-none focus:border-ink md:col-span-1 ${
                           r.name.trim() ? "border-line" : "border-accent"
                         }`}
                       />
@@ -115,7 +115,7 @@ export default function AdminPricesPage() {
                         value={r.description}
                         onChange={(e) => update(r.id, { description: e.target.value })}
                         placeholder="설명 (선택)"
-                        className="col-span-2 h-10 rounded-lg border border-line bg-white px-3 text-sm outline-none focus:border-ink md:col-span-1"
+                        className="col-span-2 h-10 rounded-lg border border-line bg-paper px-3 text-sm outline-none focus:border-ink md:col-span-1"
                       />
                       <div className="relative">
                         <input
@@ -123,14 +123,14 @@ export default function AdminPricesPage() {
                           onChange={(e) => update(r.id, { price: Number(e.target.value.replace(/\D/g, "").slice(0, 8)) })}
                           inputMode="numeric"
                           placeholder="0"
-                          className="h-10 w-full rounded-lg border border-line bg-white pr-8 pl-3 text-right text-sm font-semibold outline-none focus:border-ink"
+                          className="h-10 w-full rounded-lg border border-line bg-paper pr-8 pl-3 text-right text-sm font-semibold outline-none focus:border-ink"
                         />
                         <span className="absolute top-1/2 right-3 -translate-y-1/2 text-xs text-mute">원</span>
                       </div>
                       <select
                         value={r.durationMin}
                         onChange={(e) => update(r.id, { durationMin: Number(e.target.value) })}
-                        className="h-10 rounded-lg border border-line bg-white px-2 text-sm outline-none focus:border-ink"
+                        className="h-10 rounded-lg border border-line bg-paper px-2 text-sm outline-none focus:border-ink"
                       >
                         {DURATIONS.map((m) => (
                           <option key={m} value={m}>
@@ -162,12 +162,12 @@ export default function AdminPricesPage() {
           dirty ? "translate-y-0" : "translate-y-full"
         }`}
       >
-        <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 rounded-t-2xl bg-ink px-5 py-3.5 text-white shadow-2xl md:mb-6 md:rounded-2xl">
+        <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 rounded-t-2xl bg-ink px-5 py-3.5 text-paper shadow-2xl md:mb-6 md:rounded-2xl">
           <p className="text-sm">
             <b className="text-accent">{changedIds.size + Math.max(0, (original?.length ?? 0) - rows.length)}</b>개 항목이 변경됐어요
           </p>
           <div className="flex gap-2">
-            <Button size="sm" variant="ghost" className="h-9 text-neutral-300 hover:bg-neutral-800 hover:text-white" onClick={() => original && setRows(original)}>
+            <Button size="sm" variant="ghost" className="h-9 text-sand hover:bg-accent hover:text-paper" onClick={() => original && setRows(original)}>
               되돌리기
             </Button>
             <Button size="sm" variant="accent" className="h-9 px-4" loading={saving} onClick={save}>
